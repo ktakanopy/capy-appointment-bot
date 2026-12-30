@@ -129,7 +129,7 @@ async def test_early_deferred_busy_and_duplicate_hints_leave_durable_work(schedu
     def turn(turns, claim, _):
         with connect(url) as connection:
             assert connection.execute(
-                "SELECT ready_at <= clock_timestamp() AS ready FROM telegram_updates WHERE update_id=%s",
+                "SELECT ready_at <= clock_timestamp() AS ready FROM telegram_inbox WHERE update_id=%s",
                 (claim.row["update_id"],),
             ).fetchone()["ready"]
         turns.finish(claim, "Done", None)
@@ -146,24 +146,24 @@ async def test_early_deferred_busy_and_duplicate_hints_leave_durable_work(schedu
             assert await queue.try_publish(result.notification)
         save_update(url, bot, update(2, chat=102, text="deferred"))
         with connect(url) as connection:
-            connection.execute("UPDATE telegram_updates SET ready_at=now()+interval '1 minute' WHERE update_id=2")
+            connection.execute("UPDATE telegram_inbox SET ready_at=now()+interval '1 minute' WHERE update_id=2")
         assert await queue.try_publish(ChatReady(42, 102))
         save_update(url, bot, update(3, chat=103, text="busy"))
         with connect(url) as connection:
-            connection.execute("UPDATE telegram_updates SET ready_at=now() WHERE update_id=3")
+            connection.execute("UPDATE telegram_inbox SET ready_at=now() WHERE update_id=3")
         turns = TelegramTurns(url, bot)
         busy = turns.claim_chat(42, 103).claim
         assert await queue.try_publish(ChatReady(42, 103))
         save_update(url, bot, update(4, chat=104, text="other chat"))
         with connect(url) as connection:
-            connection.execute("UPDATE telegram_updates SET ready_at=now() WHERE update_id=4")
+            connection.execute("UPDATE telegram_inbox SET ready_at=now() WHERE update_id=4")
         assert await queue.try_publish(ChatReady(42, 104))
         await until(lambda: 4 in finished)
         assert 2 not in finished
         assert 3 not in finished
         turns.defer_before_execution(busy, "test_dependency")
         with connect(url) as connection:
-            assert connection.execute("SELECT status FROM telegram_updates WHERE update_id=3").fetchone()["status"] == "received"
+            assert connection.execute("SELECT status FROM telegram_inbox WHERE update_id=3").fetchone()["status"] == "received"
         ready_updates(url)
         await until(lambda: {1, 2, 3, 4} == set(finished))
     with connect(url) as connection:
@@ -227,7 +227,7 @@ async def test_reconnect_during_slow_turn_preserves_slot_lease_and_idempotency(s
             await until(entered.is_set)
             old_channel = queue._channel
             with connect(url) as connection:
-                old_lease = connection.execute("SELECT lease_until FROM telegram_conversations").fetchone()["lease_until"]
+                old_lease = connection.execute("SELECT lease_until FROM telegram_chat_processing_state").fetchone()["lease_until"]
             await old_channel.close()
             await until(lambda: queue.connected and queue._channel is not old_channel)
             for _ in range(3):
@@ -235,7 +235,7 @@ async def test_reconnect_during_slow_turn_preserves_slot_lease_and_idempotency(s
                 await asyncio.sleep(1)
             assert calls == [1]
             with connect(url) as connection:
-                assert connection.execute("SELECT lease_until FROM telegram_conversations").fetchone()["lease_until"] > old_lease
+                assert connection.execute("SELECT lease_until FROM telegram_chat_processing_state").fetchone()["lease_until"] > old_lease
             tasks[0].cancel()
             await asyncio.sleep(0.05)
             assert not tasks[0].done()

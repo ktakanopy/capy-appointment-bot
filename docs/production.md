@@ -40,12 +40,12 @@ For hosted deployment, use `docker-compose.production.yml` with `CAPY_IMAGE`, `C
 
 ## Changeover and rollback
 
-1. Stop the previous combined worker before starting either new role. Do not run its sender alongside the new sender under different advisory lock names.
-2. Retain the deployed image and database backup. Apply existing migrations as usual; this refactor adds no table or migration and preserves inbox, coordination state and outbox data.
+1. Stop the API and the previous combined worker before starting the new runtime. The combined worker and the independent sender use different advisory locks, so keep their lifetimes separate.
+2. Retain the deployed image and database backup. Run `alembic upgrade head`. Migration `0011_clarify_schema` validates existing bookings against the same-business foreign keys. If validation fails, PostgreSQL rolls back the upgrade. Reconcile the affected references before retrying.
 3. Start the API, five processors and one sender. Keep the configured bot/business and webhook credentials. Verify durable intake, a completed turn and outbox delivery using a dedicated test chat before live rollout.
-4. To roll back, stop both new roles before restoring the prior image and combined worker. Accepted work remains in the existing tables; do not purge it. No schema rollback is required for this refactor.
+4. To roll back, stop the API, processors and sender, then restart the previous image and combined worker. If the previous image uses an older schema, first downgrade to the Alembic revision it expects. The downgrade of `0011_clarify_schema` restores the earlier names and inbox status.
 
-Older schema upgrades through `0007`/`0008`/`0009` have separate historical constraints. See [database migrations](database.md); this change does not restore the retired bot registry or broker tables. A live production rollout is separate from implementing and testing this change.
+See [database migrations](database.md) for the constraints on older upgrades through `0007`/`0008`/`0009`.
 
 ## Monitor work
 
@@ -55,7 +55,7 @@ Logs distinguish publication, connectivity, claim outcomes and work source (`not
 
 ```sql
 SELECT status, count(*), clock_timestamp() - min(received_at) AS oldest_age
-FROM telegram_updates WHERE status IN ('received', 'processing') GROUP BY status;
+FROM telegram_inbox WHERE status IN ('received', 'processing') GROUP BY status;
 SELECT status, count(*), clock_timestamp() - min(created_at) AS oldest_age
 FROM telegram_outbox WHERE status IN ('ready', 'dispatching', 'ambiguous') GROUP BY status;
 ```

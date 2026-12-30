@@ -119,9 +119,9 @@ def deliver_claimed(outbox: TelegramOutbox, logger, job: dict) -> None:
 def prune_history(database_url: str, limit: int = 500) -> None:
     with database_session(database_url) as session:
         session.execute(
-            text("""DELETE FROM telegram_updates WHERE (bot_id,update_id) IN (
-                   SELECT u.bot_id,u.update_id FROM telegram_updates u
-                   WHERE u.status='delivered' AND u.expires_at<clock_timestamp()
+            text("""DELETE FROM telegram_inbox WHERE (bot_id,update_id) IN (
+                   SELECT u.bot_id,u.update_id FROM telegram_inbox u
+                   WHERE u.status='processed' AND u.expires_at<clock_timestamp()
                      AND NOT EXISTS (SELECT 1 FROM telegram_outbox o
                          WHERE o.bot_id=u.bot_id AND o.update_id=u.update_id
                            AND o.status IN ('ready','dispatching'))

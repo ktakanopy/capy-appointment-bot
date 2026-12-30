@@ -1,6 +1,6 @@
 # RabbitMQ runtime verification
 
-Verified locally on November 21, 2026. This is implementation evidence, not a production deployment or throughput commitment. PostgreSQL remains the authoritative work record; no schema change or data migration was needed.
+These results were recorded on November 21, 2026, for the RabbitMQ feature branch before the portfolio merge. PostgreSQL remains the authoritative work record.
 
 ## Important changes
 
@@ -71,6 +71,6 @@ The five-processor workload reached three simultaneous turns because its offered
 
 ## Deliverables and scope
 
-Open the [interactive atlas](../codebase-atlas/index.html), [source-linked SVG](../codebase-atlas/architecture-overview.svg) or [PNG preview](../codebase-atlas/architecture-overview.png). The runtime uses the existing physical table names `telegram_updates`, `telegram_conversations` and `telegram_outbox`, corresponding to the brief's conceptual inbox and processing-state names. The notification adapter uses explicit bounded reconnects with aio-pika rather than transparent delivery-handle restoration. Live Gemma/Laya load, live Telegram delivery and production rollout remain separate operations.
+Open the [interactive atlas](../codebase-atlas/index.html), [source-linked SVG](../codebase-atlas/architecture-overview.svg) or [PNG preview](../codebase-atlas/architecture-overview.png). On `lean_portifolio`, the runtime uses `telegram_inbox`, `telegram_chat_processing_state` and `telegram_outbox`. The notification adapter reconnects through aio-pika with bounded retries. Live Gemma/Laya load, live Telegram delivery and production rollout remain separate operations.
 
 Client behavior was checked against the [aio-pika lifecycle/API documentation](https://docs.aio-pika.com/quick-start.html) and [RabbitMQ consumer acknowledgment timeout guidance](https://www.rabbitmq.com/docs/consumers#acknowledgement-timeout). Confirms and consumer acknowledgments remain separate from PostgreSQL transactions.

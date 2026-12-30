@@ -125,8 +125,8 @@ async def benchmark(args, settings, processors):
         await queue.close()
     with database_session(settings.database_url) as session:
         params = {"bot": bot.bot_id}
-        completed = session.scalar(text("SELECT count(*) FROM telegram_updates WHERE bot_id=:bot AND status='delivered'"), params)
-        inbox = session.scalar(text("SELECT count(*) FROM telegram_updates WHERE bot_id=:bot AND status<>'delivered'"), params)
+        completed = session.scalar(text("SELECT count(*) FROM telegram_inbox WHERE bot_id=:bot AND status='processed'"), params)
+        inbox = session.scalar(text("SELECT count(*) FROM telegram_inbox WHERE bot_id=:bot AND status<>'processed'"), params)
         outbox = session.scalar(text("SELECT count(*) FROM telegram_outbox WHERE bot_id=:bot AND status<>'sent'"), params)
     return {
         "processors": processors, "sender_count": 1, "sender_interval_seconds": sender.SEND_INTERVAL_SECONDS,
@@ -179,7 +179,7 @@ def main():
     settings = Settings(database_url=database_url, rabbitmq_url=broker_url, telegram_bot_id=750001,
                         tracing_enabled=False, telegram_recovery_interval_seconds=0.1)
     with database_session(database_url) as session:
-        if session.scalar(text("SELECT EXISTS(SELECT 1 FROM telegram_updates UNION ALL SELECT 1 FROM telegram_conversations UNION ALL SELECT 1 FROM telegram_outbox)")):
+        if session.scalar(text("SELECT EXISTS(SELECT 1 FROM telegram_inbox UNION ALL SELECT 1 FROM telegram_chat_processing_state UNION ALL SELECT 1 FROM telegram_outbox)")):
             parser.error("Use a migrated test database without existing Telegram work")
     seed()
     asyncio.run(require_empty_broker(broker_url))
@@ -189,7 +189,7 @@ def main():
             results.append(asyncio.run(benchmark(args, settings, count)))
         finally:
             with database_session(database_url) as session:
-                for table in ("telegram_outbox", "telegram_conversations", "telegram_updates"):
+                for table in ("telegram_outbox", "telegram_chat_processing_state", "telegram_inbox"):
                     session.execute(text(f"DELETE FROM {table} WHERE bot_id=750001"))
             asyncio.run(clear_notifications(broker_url))
     report = {"simulated_inference_and_telegram": True,

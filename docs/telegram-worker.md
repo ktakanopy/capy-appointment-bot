@@ -18,11 +18,11 @@ The API commits accepted work to PostgreSQL before attempting a RabbitMQ notific
 
 | Physical table | What it holds |
 | --- | --- |
-| `telegram_updates` | Durable inbox; `(bot_id, update_id)` deduplicates Telegram retries. |
-| `telegram_conversations` | Chat claim, generation, last processed position and last completed checkpoint reference. This is processing coordination and checkpoint linkage, not a transcript table. |
+| `telegram_inbox` | Durable update receipts with status `received`, `processing` or `processed`. The key `(bot_id, update_id)` deduplicates Telegram retries. |
+| `telegram_chat_processing_state` | Current chat claim, generation, last processed position and last completed checkpoint reference. |
 | `telegram_outbox` | Reply content, attempt, dispatch lease, retry/cooldown and terminal result. |
 
-These are the checkout's physical names for the inbox and chat processing state described in the brief. Redis stores the actual checkpoint contents. Turn completion clears raw intake payload; terminal send results clear reply content. The sender owns bounded history pruning. [Schema](database.md)
+Redis stores the checkpoint contents. Turn completion clears the raw intake payload. Terminal send results clear the reply content. The sender prunes old records in bounded batches. [Schema](database.md)
 
 ## Full call sequence
 

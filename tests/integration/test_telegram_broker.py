@@ -54,7 +54,7 @@ def test_webhook_commits_before_publication_and_preserves_completed_duplicates(s
 
     async def failed_publish(_self, notification, timeout):
         with connect(url) as connection:
-            row = connection.execute("SELECT status FROM telegram_updates WHERE update_id=1").fetchone()
+            row = connection.execute("SELECT status FROM telegram_inbox WHERE update_id=1").fetchone()
             assert row["status"] == "received"
         observed.append(notification)
         return False
@@ -73,8 +73,8 @@ def test_webhook_commits_before_publication_and_preserves_completed_duplicates(s
         assert client.get("/live").status_code == 200
     assert observed == [ChatReady(42, 101)]
     with connect(url) as connection:
-        rows = connection.execute("SELECT status,payload FROM telegram_updates ORDER BY update_id").fetchall()
-        assert rows == [{"status": "delivered", "payload": None}] * 2
+        rows = connection.execute("SELECT status,payload FROM telegram_inbox ORDER BY update_id").fetchall()
+        assert rows == [{"status": "processed", "payload": None}] * 2
 
 
 def test_database_failure_is_not_accepted(scheduling_db, monkeypatch):

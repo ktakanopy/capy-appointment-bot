@@ -147,11 +147,11 @@ def _check_bot_scope(database_url: str, bot: TelegramBot) -> None:
                 SELECT 1 FROM customers
                 WHERE telegram_bot_id = :bot_id AND business_id <> :business_id
                 UNION ALL
-                SELECT 1 FROM telegram_updates
+                SELECT 1 FROM telegram_inbox
                 WHERE (bot_id, business_id) <> (:bot_id, :business_id)
                   AND (status IN ('received', 'processing') OR bot_id = :bot_id)
                 UNION ALL
-                SELECT 1 FROM telegram_conversations
+                SELECT 1 FROM telegram_chat_processing_state
                 WHERE bot_id = :bot_id AND business_id <> :business_id
                 UNION ALL
                 SELECT 1 FROM telegram_outbox

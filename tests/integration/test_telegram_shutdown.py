@@ -51,11 +51,11 @@ main()
         await asyncio.to_thread(process.wait, timeout=5)
         assert process.returncode == (0 if graceful else -signal.SIGKILL)
         with connect(url) as connection:
-            assert connection.execute("SELECT status FROM telegram_updates").fetchone()["status"] == (
-                "delivered" if graceful else "processing"
+            assert connection.execute("SELECT status FROM telegram_inbox").fetchone()["status"] == (
+                "processed" if graceful else "processing"
             )
             if not graceful:
-                connection.execute("UPDATE telegram_conversations SET lease_until=now()-interval '1 second'")
+                connection.execute("UPDATE telegram_chat_processing_state SET lease_until=now()-interval '1 second'")
         if not graceful:
             turns = TelegramTurns(url, bot)
             claim = turns.claim_next()
