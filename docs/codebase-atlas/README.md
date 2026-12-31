@@ -23,6 +23,7 @@ Documentation guides include the original tables, code examples and diagrams fro
 | [Manage a booking](management.svg) | Cancel an appointment or move it to another time |
 | [Evaluation framework](evaluation.svg) | Scenario inputs, graph execution, assertions, receipts, and HTML reports |
 | [Test suites](tests.svg) | CI checks and representative unit, evaluation, and integration tests |
+| [Fine-tuning study](fine-tuning.svg) | Routing data built through the serving input, Laya training and calibration, the Gemma voice-note benchmark, and the [results explorer](../fine-tuning-explorer/index.html) |
 
 ## Find a file or class
 
