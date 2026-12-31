@@ -30,6 +30,16 @@ dev = [
   "pytest>=8.2,<9.0",
   "pytest-asyncio>=0.23,<1.0",
 ]
+finetune = [
+    "ipykernel>=6.29",
+    "laya==0.5.12",
+    "laya-mlx==0.6.0",
+    "matplotlib>=3.9",
+    "nbconvert>=7.16",
+    "nbformat>=5.10",
+    "pandas>=2.2",
+    "torch>=2.5",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["app"]

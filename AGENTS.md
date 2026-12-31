@@ -38,7 +38,7 @@ docs/
 - The massage studio demo uses one professional, a table of service durations, PostgreSQL availability, and Telegram customer ownership.
 - Made Telegram the only customer channel with text/audio and a local owner CLI; historical WhatsApp, SMS, and Streamlit implementations are in Git history.
 - The Telegram webhook commits inbox work before publishing identifier hints to one RabbitMQ queue. Five initial processors share PostgreSQL chat claims and direct recovery; one independent sender reads the outbox. The private agenda API reuses the same scheduling and booking services as the worker.
-- Laya is required in the app and bypassable in evaluations. Large bilingual datasets and Gemma/Laya fine-tuning remain follow-up work.
+- Laya is required in the app and bypassable in evaluations. `docs/fine-tuning.md` records the Laya fine-tune (code in `app/finetune/`, notebook in `notebooks/`) and a Gemma voice-note benchmark; Gemma fine-tuning and real recordings remain follow-up work.
 
 <!-- MANUAL ADDITIONS START -->
 - Review and resolve outstanding `TODO` comments as follow-up work; keep them visible until handled.

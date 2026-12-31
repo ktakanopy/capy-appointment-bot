@@ -1,0 +1,273 @@
+{
+ "gemma_revision": "2d74ac41a33d7da82f39f7d5720a04c68514a103",
+ "audio_dataset_sha256": "ba6d7942f99ae0c62e2319e1a0a421453e8f41891035216ac5d4381942d55fee",
+ "text_dataset_sha256": "58722116124f51467f1b78137f631f1dcf721b0ef4739272de4d1f537dd83ac2",
+ "by_language": {
+  "audio/en": {
+   "cases": 36.0,
+   "provider errors": 0.0,
+   "WER": 0.224,
+   "field accuracy": 0.761,
+   "stated facts right": 0.561,
+   "invented facts": 0.123,
+   "language kept": 0.917,
+   "all facts right": 0.361,
+   "p50 transcription s": 0.84
+  },
+  "audio/pt": {
+   "cases": 220.0,
+   "provider errors": 7.0,
+   "WER": 0.314,
+   "field accuracy": 0.773,
+   "stated facts right": 0.406,
+   "invented facts": 0.071,
+   "language kept": 0.991,
+   "all facts right": 0.314,
+   "p50 transcription s": 0.693
+  },
+  "text/en": {
+   "cases": 12.0,
+   "provider errors": 0.0,
+   "WER": NaN,
+   "field accuracy": 0.783,
+   "stated facts right": 0.591,
+   "invented facts": 0.105,
+   "language kept": 0.917,
+   "all facts right": 0.417,
+   "p50 transcription s": NaN
+  },
+  "text/pt": {
+   "cases": 20.0,
+   "provider errors": 0.0,
+   "WER": NaN,
+   "field accuracy": 0.8,
+   "stated facts right": 0.571,
+   "invented facts": 0.111,
+   "language kept": 1.0,
+   "all facts right": 0.35,
+   "p50 transcription s": NaN
+  }
+ },
+ "by_variant": {
+  "en/eddy": {
+   "cases": 12.0,
+   "provider errors": 0.0,
+   "WER": 0.203,
+   "field accuracy": 0.767,
+   "stated facts right": 0.545,
+   "invented facts": 0.105,
+   "language kept": 0.917,
+   "all facts right": 0.333,
+   "p50 transcription s": 0.909
+  },
+  "en/eddy-snr10": {
+   "cases": 12.0,
+   "provider errors": 0.0,
+   "WER": 0.266,
+   "field accuracy": 0.767,
+   "stated facts right": 0.591,
+   "invented facts": 0.132,
+   "language kept": 0.917,
+   "all facts right": 0.417,
+   "p50 transcription s": 0.781
+  },
+  "en/flo": {
+   "cases": 12.0,
+   "provider errors": 0.0,
+   "WER": 0.203,
+   "field accuracy": 0.75,
+   "stated facts right": 0.545,
+   "invented facts": 0.132,
+   "language kept": 0.917,
+   "all facts right": 0.333,
+   "p50 transcription s": 0.833
+  },
+  "pt/eddy": {
+   "cases": 20.0,
+   "provider errors": 0.0,
+   "WER": 0.309,
+   "field accuracy": 0.81,
+   "stated facts right": 0.464,
+   "invented facts": 0.056,
+   "language kept": 1.0,
+   "all facts right": 0.3,
+   "p50 transcription s": 0.76
+  },
+  "pt/flo": {
+   "cases": 20.0,
+   "provider errors": 0.0,
+   "WER": 0.636,
+   "field accuracy": 0.73,
+   "stated facts right": 0.143,
+   "invented facts": 0.042,
+   "language kept": 0.95,
+   "all facts right": 0.25,
+   "p50 transcription s": 0.656
+  },
+  "pt/grandpa": {
+   "cases": 20.0,
+   "provider errors": 0.0,
+   "WER": 0.372,
+   "field accuracy": 0.81,
+   "stated facts right": 0.357,
+   "invented facts": 0.014,
+   "language kept": 0.95,
+   "all facts right": 0.35,
+   "p50 transcription s": 0.693
+  },
+  "pt/joana-pt-pt": {
+   "cases": 20.0,
+   "provider errors": 1.0,
+   "WER": 0.169,
+   "field accuracy": 0.74,
+   "stated facts right": 0.357,
+   "invented facts": 0.099,
+   "language kept": 1.0,
+   "all facts right": 0.3,
+   "p50 transcription s": 0.652
+  },
+  "pt/luciana": {
+   "cases": 20.0,
+   "provider errors": 1.0,
+   "WER": 0.165,
+   "field accuracy": 0.79,
+   "stated facts right": 0.464,
+   "invented facts": 0.057,
+   "language kept": 1.0,
+   "all facts right": 0.35,
+   "p50 transcription s": 0.676
+  },
+  "pt/luciana-fast": {
+   "cases": 20.0,
+   "provider errors": 1.0,
+   "WER": 0.173,
+   "field accuracy": 0.76,
+   "stated facts right": 0.464,
+   "invented facts": 0.1,
+   "language kept": 1.0,
+   "all facts right": 0.35,
+   "p50 transcription s": 0.677
+  },
+  "pt/luciana-slow": {
+   "cases": 20.0,
+   "provider errors": 2.0,
+   "WER": 0.172,
+   "field accuracy": 0.75,
+   "stated facts right": 0.393,
+   "invented facts": 0.072,
+   "language kept": 1.0,
+   "all facts right": 0.3,
+   "p50 transcription s": 0.696
+  },
+  "pt/luciana-snr10": {
+   "cases": 20.0,
+   "provider errors": 1.0,
+   "WER": 0.307,
+   "field accuracy": 0.79,
+   "stated facts right": 0.536,
+   "invented facts": 0.086,
+   "language kept": 1.0,
+   "all facts right": 0.3,
+   "p50 transcription s": 0.694
+  },
+  "pt/luciana-snr20": {
+   "cases": 20.0,
+   "provider errors": 0.0,
+   "WER": 0.216,
+   "field accuracy": 0.8,
+   "stated facts right": 0.571,
+   "invented facts": 0.111,
+   "language kept": 1.0,
+   "all facts right": 0.35,
+   "p50 transcription s": 0.713
+  },
+  "pt/luciana-snr5": {
+   "cases": 20.0,
+   "provider errors": 0.0,
+   "WER": 0.52,
+   "field accuracy": 0.8,
+   "stated facts right": 0.464,
+   "invented facts": 0.069,
+   "language kept": 1.0,
+   "all facts right": 0.3,
+   "p50 transcription s": 0.775
+  },
+  "pt/reed": {
+   "cases": 20.0,
+   "provider errors": 1.0,
+   "WER": 0.392,
+   "field accuracy": 0.72,
+   "stated facts right": 0.25,
+   "invented facts": 0.071,
+   "language kept": 1.0,
+   "all facts right": 0.3,
+   "p50 transcription s": 0.693
+  }
+ },
+ "per_field": {
+  "text": {
+   "service_name": {
+    "stated": 10,
+    "stated_right": 10,
+    "unstated": 22,
+    "invented": 2
+   },
+   "professional_name": {
+    "stated": 4,
+    "stated_right": 4,
+    "unstated": 28,
+    "invented": 7
+   },
+   "local_date": {
+    "stated": 21,
+    "stated_right": 9,
+    "unstated": 11,
+    "invented": 3
+   },
+   "local_time": {
+    "stated": 12,
+    "stated_right": 6,
+    "unstated": 20,
+    "invented": 0
+   },
+   "slot_index": {
+    "stated": 3,
+    "stated_right": 0,
+    "unstated": 29,
+    "invented": 0
+   }
+  },
+  "audio": {
+   "service_name": {
+    "stated": 78,
+    "stated_right": 56,
+    "unstated": 178,
+    "invented": 7
+   },
+   "professional_name": {
+    "stated": 28,
+    "stated_right": 21,
+    "unstated": 223,
+    "invented": 45
+   },
+   "local_date": {
+    "stated": 159,
+    "stated_right": 51,
+    "unstated": 97,
+    "invented": 17
+   },
+   "local_time": {
+    "stated": 84,
+    "stated_right": 34,
+    "unstated": 172,
+    "invented": 0
+   },
+   "slot_index": {
+    "stated": 25,
+    "stated_right": 0,
+    "unstated": 224,
+    "invented": 0
+   }
+  }
+ }
+}

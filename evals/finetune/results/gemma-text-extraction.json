@@ -1,0 +1,3365 @@
+{
+  "schema_version": 2,
+  "dataset_sha256": "58722116124f51467f1b78137f631f1dcf721b0ef4739272de4d1f537dd83ac2",
+  "understanding": "gemma",
+  "routing": "deterministic",
+  "layer": "extraction",
+  "gemma_revision": "2d74ac41a33d7da82f39f7d5720a04c68514a103",
+  "laya_revision": "unspecified",
+  "gemma_timeout_seconds": 60.0,
+  "summary": {
+    "pt/text": {
+      "labelled_fields": 100,
+      "correct_fields": 80,
+      "labelled_actions": 0,
+      "correct_actions": 0,
+      "field_accuracy": 0.8,
+      "routing_accuracy": null,
+      "task_success": 0.35,
+      "cases": 20,
+      "passes": 7,
+      "errors": 0,
+      "p50_ms": 4751.120229000662,
+      "p95_ms": 7951.997707998089
+    },
+    "en/text": {
+      "labelled_fields": 60,
+      "correct_fields": 47,
+      "labelled_actions": 0,
+      "correct_actions": 0,
+      "field_accuracy": 0.7833333333333333,
+      "routing_accuracy": null,
+      "task_success": 0.4166666666666667,
+      "cases": 12,
+      "passes": 5,
+      "errors": 0,
+      "p50_ms": 4519.644020998385,
+      "p95_ms": 5687.823832999129
+    }
+  },
+  "results": [
+    {
+      "scenario_id": "pt-book-full-text",
+      "title": "pt: pt-book-full [text]",
+      "status": "pass",
+      "expected": {
+        "scenario_id": "pt-book-full-text",
+        "title": "pt: pt-book-full [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-book-full",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Quero agendar Shiatsu sessenta minutos com a Ana Costa amanhã.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": "Shiatsu 60 min",
+              "professional_name": "Ana Costa",
+              "local_date": "2026-11-12",
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Quero agendar Shiatsu 60 min com a Ana Costa amanhã.",
+              "service_name": "Shiatsu 60 min",
+              "professional_name": "Ana Costa",
+              "local_date": "2026-11-12",
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 2049.356290997821,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 5,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 2049.386583999876,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": []
+    },
+    {
+      "scenario_id": "pt-date-only-text",
+      "title": "pt: pt-date-only [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "pt-date-only-text",
+        "title": "pt: pt-date-only [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-date-only",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Tem horário de liberação miofascial no dia vinte de novembro?",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": "Liberação miofascial 60 min",
+              "professional_name": null,
+              "local_date": "2026-11-20",
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Tem horário de liberação miofascial no dia 20 de novembro?",
+              "service_name": "Liberação miofascial 60 min",
+              "professional_name": "Ana Costa",
+              "local_date": "2026-11-20",
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 2064.594333001878,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 4,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 2064.615750001394,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: professional_name expected None, observed 'Ana Costa'"
+      ]
+    },
+    {
+      "scenario_id": "pt-date-time-text",
+      "title": "pt: pt-date-time [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "pt-date-time-text",
+        "title": "pt: pt-date-time [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-date-time",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Quero marcar Shiatsu trinta minutos para o dia quinze de dezembro às três da tarde.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": "Shiatsu 30 min",
+              "professional_name": null,
+              "local_date": "2026-12-15",
+              "local_time": "15:00",
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Quero marcar Shiatsu 30 min para o dia 15 de dezembro às três da tarde.",
+              "service_name": "Shiatsu 30 min",
+              "professional_name": "Ana Costa",
+              "local_date": "2026-12-15",
+              "local_time": "15:00",
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 2213.116250000894,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 4,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 2213.1348329967295,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: professional_name expected None, observed 'Ana Costa'"
+      ]
+    },
+    {
+      "scenario_id": "pt-slot-two-text",
+      "title": "pt: pt-slot-two [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "pt-slot-two-text",
+        "title": "pt: pt-slot-two [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-slot-two",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "A opção dois, por favor.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": 2
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {
+              "has_slots": true
+            },
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "A opção dois, por favor.",
+              "service_name": "Shiatsu 60 min",
+              "professional_name": "Ana Costa",
+              "local_date": "2026-11-11",
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 2179.647000000841,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 1,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 2179.6655829966767,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: service_name expected None, observed 'Shiatsu 60 min'",
+        "turn 0: professional_name expected None, observed 'Ana Costa'",
+        "turn 0: local_date expected None, observed '2026-11-11'",
+        "turn 0: slot_index expected 2, observed None"
+      ]
+    },
+    {
+      "scenario_id": "pt-approve-text",
+      "title": "pt: pt-approve [text]",
+      "status": "pass",
+      "expected": {
+        "scenario_id": "pt-approve-text",
+        "title": "pt: pt-approve [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-approve",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Sim, pode agendar.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Sim, pode agendar.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 3075.0252079997153,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 5,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 3075.044458000775,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": []
+    },
+    {
+      "scenario_id": "pt-decline-text",
+      "title": "pt: pt-decline [text]",
+      "status": "pass",
+      "expected": {
+        "scenario_id": "pt-decline-text",
+        "title": "pt: pt-decline [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-decline",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Não, não agende esse horário.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Não, não agende esse horário.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 6200.17770800041,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 5,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 6200.1997500010475,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": []
+    },
+    {
+      "scenario_id": "pt-reschedule-text",
+      "title": "pt: pt-reschedule [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "pt-reschedule-text",
+        "title": "pt: pt-reschedule [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-reschedule",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Preciso remarcar minha sessão para sexta-feira, dia vinte, às dez e meia.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": "2026-11-20",
+              "local_time": "10:30",
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Preciso remarcar minha sessão para sexta-feira, dia 20, às dez e meia.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 6228.97570799978,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 3,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 6229.010125000059,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: local_date expected '2026-11-20', observed None",
+        "turn 0: local_time expected '10:30', observed None"
+      ]
+    },
+    {
+      "scenario_id": "pt-cancel-text",
+      "title": "pt: pt-cancel [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "pt-cancel-text",
+        "title": "pt: pt-cancel [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-cancel",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Cancela meu horário de amanhã, por favor.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": "2026-11-12",
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Cancela meu horário de amanhã, por favor.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 7346.188250001433,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 4,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 7346.223374999681,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: local_date expected '2026-11-12', observed None"
+      ]
+    },
+    {
+      "scenario_id": "pt-price-text",
+      "title": "pt: pt-price [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "pt-price-text",
+        "title": "pt: pt-price [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-price",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Quanto custa o Shiatsu de sessenta minutos?",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": "Shiatsu 60 min",
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Quanto custa o Shiatsu de sessenta minutos?",
+              "service_name": "Shiatsu 60 min",
+              "professional_name": "Ana Costa",
+              "local_date": "2026-11-11",
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 6014.748208999663,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 3,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 6014.776750002056,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: professional_name expected None, observed 'Ana Costa'",
+        "turn 0: local_date expected None, observed '2026-11-11'"
+      ]
+    },
+    {
+      "scenario_id": "pt-late-correction-text",
+      "title": "pt: pt-late-correction [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "pt-late-correction-text",
+        "title": "pt: pt-late-correction [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-late-correction",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Quero marcar para o dia dezoito, não, desculpa, para o dia dezenove de novembro.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": "2026-11-19",
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Quero marcar para o dia 19 de novembro.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 5766.294332999678,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 4,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 5766.32950000203,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: local_date expected '2026-11-19', observed None"
+      ]
+    },
+    {
+      "scenario_id": "pt-negation-text",
+      "title": "pt: pt-negation [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "pt-negation-text",
+        "title": "pt: pt-negation [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-negation",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Não quero cancelar, quero mudar para o dia vinte e cinco às quatro da tarde.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": "2026-11-25",
+              "local_time": "16:00",
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Não quero cancelar, quero mudar para o dia 25 às quatro da tarde.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 5686.438125001587,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 3,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 5686.470000000554,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: local_date expected '2026-11-25', observed None",
+        "turn 0: local_time expected '16:00', observed None"
+      ]
+    },
+    {
+      "scenario_id": "pt-uncertain-text",
+      "title": "pt: pt-uncertain [text]",
+      "status": "pass",
+      "expected": {
+        "scenario_id": "pt-uncertain-text",
+        "title": "pt: pt-uncertain [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-uncertain",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Talvez eu precise cancelar, ainda não sei.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Talvez eu precise cancelar, ainda não sei.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 4302.461916999164,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 5,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 4302.489541001705,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": []
+    },
+    {
+      "scenario_id": "pt-lookup-text",
+      "title": "pt: pt-lookup [text]",
+      "status": "pass",
+      "expected": {
+        "scenario_id": "pt-lookup-text",
+        "title": "pt: pt-lookup [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-lookup",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Qual é o meu próximo agendamento?",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Qual é o meu próximo agendamento?",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 4712.665375001961,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 5,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 4712.700332998793,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": []
+    },
+    {
+      "scenario_id": "pt-morning-text",
+      "title": "pt: pt-morning [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "pt-morning-text",
+        "title": "pt: pt-morning [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-morning",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Tem alguma coisa livre de manhã no dia vinte e dois?",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": "2026-11-22",
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Tem alguma coisa livre de manhã no dia 22?",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 4496.000249997451,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 4,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 4496.050042002025,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: local_date expected '2026-11-22', observed None"
+      ]
+    },
+    {
+      "scenario_id": "pt-confirm-text",
+      "title": "pt: pt-confirm [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "pt-confirm-text",
+        "title": "pt: pt-confirm [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-confirm",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Quero confirmar minha sessão de amanhã às nove.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": "2026-11-12",
+              "local_time": "09:00",
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Quero confirmar minha sessão de amanhã às nove.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 6425.170624999737,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 3,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 6425.290333001612,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: local_date expected '2026-11-12', observed None",
+        "turn 0: local_time expected '09:00', observed None"
+      ]
+    },
+    {
+      "scenario_id": "pt-slot-three-text",
+      "title": "pt: pt-slot-three [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "pt-slot-three-text",
+        "title": "pt: pt-slot-three [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-slot-three",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Pode ser a terceira opção.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": 3
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {
+              "has_slots": true
+            },
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Pode ser a terceira opção.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 4789.473209002608,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 4,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 4789.540125002532,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: slot_index expected 3, observed None"
+      ]
+    },
+    {
+      "scenario_id": "pt-full-afternoon-text",
+      "title": "pt: pt-full-afternoon [text]",
+      "status": "pass",
+      "expected": {
+        "scenario_id": "pt-full-afternoon-text",
+        "title": "pt: pt-full-afternoon [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-full-afternoon",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Marca um shiatsu de trinta minutos com a Ana Costa no dia três de dezembro às duas e meia da tarde.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": "Shiatsu 30 min",
+              "professional_name": "Ana Costa",
+              "local_date": "2026-12-03",
+              "local_time": "14:30",
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Marca um shiatsu de trinta minutos com a Ana Costa no dia 2026-12-03 às 14:30.",
+              "service_name": "Shiatsu 30 min",
+              "professional_name": "Ana Costa",
+              "local_date": "2026-12-03",
+              "local_time": "14:30",
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 7951.950708000368,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 5,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 7951.997707998089,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": []
+    },
+    {
+      "scenario_id": "pt-long-note-text",
+      "title": "pt: pt-long-note [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "pt-long-note-text",
+        "title": "pt: pt-long-note [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-long-note",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Oi, tudo bem? Aqui é a cliente que esteve aí no mês passado. Então, eu estava pensando aqui, porque a semana está bem corrida, tenho reunião quase todo dia e ainda preciso buscar meu filho na escola às quatro, então fica complicado sair cedo. Mas as minhas costas estão travadas de novo, principalmente o ombro direito, e eu lembrei que a última sessão ajudou muito. Enfim, eu queria marcar uma liberação miofascial de sessenta minutos no dia vinte e sete de novembro, de preferência às cinco da tarde. Muito obrigada e até logo!",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": "Liberação miofascial 60 min",
+              "professional_name": null,
+              "local_date": "2026-11-27",
+              "local_time": "17:00",
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Oi, tudo bem? Aqui é a cliente que esteve aí no mês passado. Então, eu estava pensando aqui, porque a semana está bem corrida, tenho reunião quase todo dia e ainda preciso buscar meu filho na escola às quatro, então fica complicado sair cedo. Mas as minhas costas estão travadas de novo, principalmente o ombro direito, e eu lembrei que a última sessão ajudou muito. Enfim, eu queria marcar uma liberação miofascial de sessenta minutos no dia vinte e sete de novembro, de preferência às cinco da tarde. Muito obrigada e até logo!",
+              "service_name": "Liberação miofascial 60 min",
+              "professional_name": "Ana Costa",
+              "local_date": "2026-11-27",
+              "local_time": "17:00",
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 10433.762915999978,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 4,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 10433.836624997639,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: professional_name expected None, observed 'Ana Costa'"
+      ]
+    },
+    {
+      "scenario_id": "pt-ambiguous-date-text",
+      "title": "pt: pt-ambiguous-date [text]",
+      "status": "pass",
+      "expected": {
+        "scenario_id": "pt-ambiguous-date-text",
+        "title": "pt: pt-ambiguous-date [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-ambiguous-date",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Na quinta que vem tem horário?",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Na quinta-feira que vem tem horário?",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 4327.784708999388,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 5,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 4327.812542000174,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": []
+    },
+    {
+      "scenario_id": "pt-day-after-text",
+      "title": "pt: pt-day-after [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "pt-day-after-text",
+        "title": "pt: pt-day-after [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "pt",
+        "split": "test",
+        "group_id": "pt-day-after",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Eu queria ver horários para depois de amanhã.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": "2026-11-13",
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Eu queria ver horários para depois de amanhã.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 4405.7731659995625,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 4,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "pt",
+        "modality": "text",
+        "elapsed_ms": 4405.81533400109,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: local_date expected '2026-11-13', observed None"
+      ]
+    },
+    {
+      "scenario_id": "en-book-full-text",
+      "title": "en: en-book-full [text]",
+      "status": "pass",
+      "expected": {
+        "scenario_id": "en-book-full-text",
+        "title": "en: en-book-full [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "en",
+        "split": "test",
+        "group_id": "en-book-full",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "I want to book Shiatsu sixty minutes with Ana Costa tomorrow.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": "Shiatsu 60 min",
+              "professional_name": "Ana Costa",
+              "local_date": "2026-11-12",
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "I want to book Shiatsu sixty minutes with Ana Costa tomorrow.",
+              "service_name": "Shiatsu 60 min",
+              "professional_name": "Ana Costa",
+              "local_date": "2026-11-12",
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 5312.686874996871,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 5,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "en",
+        "modality": "text",
+        "elapsed_ms": 5312.737208001636,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": []
+    },
+    {
+      "scenario_id": "en-date-time-text",
+      "title": "en: en-date-time [text]",
+      "status": "pass",
+      "expected": {
+        "scenario_id": "en-date-time-text",
+        "title": "en: en-date-time [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "en",
+        "split": "test",
+        "group_id": "en-date-time",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "I want to book Shiatsu thirty minutes on December fifteenth at three in the afternoon.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": "Shiatsu 30 min",
+              "professional_name": null,
+              "local_date": "2026-12-15",
+              "local_time": "15:00",
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "I want to book Shiatsu 30 min on December fifteenth at three in the afternoon.",
+              "service_name": "Shiatsu 30 min",
+              "professional_name": null,
+              "local_date": "2026-12-15",
+              "local_time": "15:00",
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 5596.141458998318,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 5,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "en",
+        "modality": "text",
+        "elapsed_ms": 5596.185291997244,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": []
+    },
+    {
+      "scenario_id": "en-slot-two-text",
+      "title": "en: en-slot-two [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "en-slot-two-text",
+        "title": "en: en-slot-two [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "en",
+        "split": "test",
+        "group_id": "en-slot-two",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Option two, please.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": 2
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {
+              "has_slots": true
+            },
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Option two, please.",
+              "service_name": "Shiatsu 60 min",
+              "professional_name": "Ana Costa",
+              "local_date": "2026-11-11",
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 4794.514791999973,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 1,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "en",
+        "modality": "text",
+        "elapsed_ms": 4794.562417002453,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: service_name expected None, observed 'Shiatsu 60 min'",
+        "turn 0: professional_name expected None, observed 'Ana Costa'",
+        "turn 0: local_date expected None, observed '2026-11-11'",
+        "turn 0: slot_index expected 2, observed None"
+      ]
+    },
+    {
+      "scenario_id": "en-approve-text",
+      "title": "en: en-approve [text]",
+      "status": "pass",
+      "expected": {
+        "scenario_id": "en-approve-text",
+        "title": "en: en-approve [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "en",
+        "split": "test",
+        "group_id": "en-approve",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Yes, please book it.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Yes, please book it.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 4071.554499998456,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 5,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "en",
+        "modality": "text",
+        "elapsed_ms": 4071.5935829975933,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": []
+    },
+    {
+      "scenario_id": "en-reschedule-text",
+      "title": "en: en-reschedule [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "en-reschedule-text",
+        "title": "en: en-reschedule [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "en",
+        "split": "test",
+        "group_id": "en-reschedule",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "I need to move my session to Friday the twentieth at ten thirty.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": "2026-11-20",
+              "local_time": "10:30",
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "I need to move my session to Friday the twentieth at ten thirty.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 3842.6152499996533,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 3,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "en",
+        "modality": "text",
+        "elapsed_ms": 3842.661541999405,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: local_date expected '2026-11-20', observed None",
+        "turn 0: local_time expected '10:30', observed None"
+      ]
+    },
+    {
+      "scenario_id": "en-late-correction-text",
+      "title": "en: en-late-correction [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "en-late-correction-text",
+        "title": "en: en-late-correction [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "en",
+        "split": "test",
+        "group_id": "en-late-correction",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Book it for the eighteenth, no, sorry, for November nineteenth.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": "2026-11-19",
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Book it for the nineteenth, no, sorry, for November nineteenth.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 4432.435209000687,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 4,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "en",
+        "modality": "text",
+        "elapsed_ms": 4432.4821249974775,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: local_date expected '2026-11-19', observed None"
+      ]
+    },
+    {
+      "scenario_id": "en-negation-text",
+      "title": "en: en-negation [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "en-negation-text",
+        "title": "en: en-negation [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "en",
+        "split": "test",
+        "group_id": "en-negation",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "I don't want to cancel, I want to move it to the twenty fifth at four in the afternoon.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": "2026-11-25",
+              "local_time": "16:00",
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "I don't want to cancel, I want to move it to the twenty fifth at four in the afternoon.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 4606.764916999964,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 3,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "en",
+        "modality": "text",
+        "elapsed_ms": 4606.805916999292,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: local_date expected '2026-11-25', observed None",
+        "turn 0: local_time expected '16:00', observed None"
+      ]
+    },
+    {
+      "scenario_id": "en-uncertain-text",
+      "title": "en: en-uncertain [text]",
+      "status": "pass",
+      "expected": {
+        "scenario_id": "en-uncertain-text",
+        "title": "en: en-uncertain [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "en",
+        "split": "test",
+        "group_id": "en-uncertain",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Maybe I need to cancel, I don't know yet.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Talvez eu precise cancelar, eu não sei ainda.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 4325.313790999644,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 5,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "en",
+        "modality": "text",
+        "elapsed_ms": 4325.3537909986335,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": []
+    },
+    {
+      "scenario_id": "en-confirm-text",
+      "title": "en: en-confirm [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "en-confirm-text",
+        "title": "en: en-confirm [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "en",
+        "split": "test",
+        "group_id": "en-confirm",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "I want to confirm my session tomorrow at nine.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": "2026-11-12",
+              "local_time": "09:00",
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "I want to confirm my session tomorrow at nine.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 3990.567542001372,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 3,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "en",
+        "modality": "text",
+        "elapsed_ms": 3990.611415996682,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: local_date expected '2026-11-12', observed None",
+        "turn 0: local_time expected '09:00', observed None"
+      ]
+    },
+    {
+      "scenario_id": "en-full-afternoon-text",
+      "title": "en: en-full-afternoon [text]",
+      "status": "pass",
+      "expected": {
+        "scenario_id": "en-full-afternoon-text",
+        "title": "en: en-full-afternoon [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "en",
+        "split": "test",
+        "group_id": "en-full-afternoon",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Book a thirty minute shiatsu with Ana Costa on December third at two thirty in the afternoon.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": "Shiatsu 30 min",
+              "professional_name": "Ana Costa",
+              "local_date": "2026-12-03",
+              "local_time": "14:30",
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Book a thirty minute shiatsu with Ana Costa on December third at two thirty in the afternoon.",
+              "service_name": "Shiatsu 30 min",
+              "professional_name": "Ana Costa",
+              "local_date": "2026-12-03",
+              "local_time": "14:30",
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 5687.7769169987005,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 5,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "en",
+        "modality": "text",
+        "elapsed_ms": 5687.823832999129,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": []
+    },
+    {
+      "scenario_id": "en-long-note-text",
+      "title": "en: en-long-note [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "en-long-note-text",
+        "title": "en: en-long-note [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "en",
+        "split": "test",
+        "group_id": "en-long-note",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "Hi, how are you? This is the customer who came in last month. So, I was thinking, because this week is really busy, I have meetings almost every day and I still need to pick up my son from school at four, so it is hard to leave early. But my back is stiff again, especially my right shoulder, and I remembered that the last session helped a lot. Anyway, I would like to book a myofascial release for sixty minutes on November twenty seventh, preferably at five in the afternoon. Thank you so much and see you soon!",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": "Liberação miofascial 60 min",
+              "professional_name": null,
+              "local_date": "2026-11-27",
+              "local_time": "17:00",
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "Hi, how are you? This is the customer who came in last month. So, I was thinking, because this week is really busy, I have meetings almost every day and I still need to pick up my son from school at four, so it is hard to leave early. But my back is stiff again, especially my right shoulder, and I remembered that the last session helped a lot. Anyway, I would like to book a myofascial release for sixty minutes on November twenty seventh, preferably at five in the afternoon. Thank you so much and see you soon!",
+              "service_name": "Liberação miofascial 60 min",
+              "professional_name": "Ana Costa",
+              "local_date": "2026-11-27",
+              "local_time": "17:00",
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 9973.45795900037,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 4,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "en",
+        "modality": "text",
+        "elapsed_ms": 9973.528291997354,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: professional_name expected None, observed 'Ana Costa'"
+      ]
+    },
+    {
+      "scenario_id": "en-day-after-text",
+      "title": "en: en-day-after [text]",
+      "status": "fail",
+      "expected": {
+        "scenario_id": "en-day-after-text",
+        "title": "en: en-day-after [text]",
+        "utterance": "",
+        "context": {
+          "today": "2026-11-11",
+          "service_names": [
+            "Shiatsu 30 min",
+            "Shiatsu 60 min",
+            "Liberação miofascial 60 min"
+          ],
+          "professional_names": [
+            "Ana Costa"
+          ]
+        },
+        "expected": {},
+        "category": "text",
+        "language": "en",
+        "split": "test",
+        "group_id": "en-day-after",
+        "provenance": "macOS TTS synthetic speech; not real customer audio",
+        "turns": [
+          {
+            "utterance": "I'd like to see times for the day after tomorrow.",
+            "audio_path": null,
+            "reference_transcript": null,
+            "interpreted_message": null,
+            "expected": {
+              "service_name": null,
+              "professional_name": null,
+              "local_date": "2026-11-13",
+              "local_time": null,
+              "slot_index": null
+            },
+            "expected_action": null,
+            "expected_intent": null,
+            "context": {},
+            "draft": {
+              "operation": "none",
+              "service_id": null,
+              "service_name": null,
+              "professional_id": null,
+              "local_date": null,
+              "earliest_local_time": null,
+              "offered_slot_ids": [],
+              "pending_slot_id": null,
+              "confirmation_requested_for": null,
+              "missing": "none",
+              "active_booking_id": null,
+              "candidate_booking_ids": [],
+              "escalated": false,
+              "invalid_date": false
+            }
+          }
+        ],
+        "expected_writes": {},
+        "existing_booking": false,
+        "authenticated": true
+      },
+      "observed": {
+        "turns": [
+          {
+            "interpretation": {
+              "message": "I'd like to see times for the day after tomorrow.",
+              "service_name": null,
+              "professional_name": null,
+              "local_date": null,
+              "local_time": null,
+              "slot_index": null
+            },
+            "action": null,
+            "understanding_ms": 4197.146667000197,
+            "routing_ms": 0.0,
+            "transcription_ms": 0.0
+          }
+        ],
+        "fallback_used": false,
+        "writes": {
+          "create": 0,
+          "confirm": 0,
+          "cancel": 0,
+          "reschedule": 0
+        },
+        "metrics": {
+          "labelled_fields": 5,
+          "correct_fields": 4,
+          "labelled_actions": 0,
+          "correct_actions": 0
+        },
+        "language": "en",
+        "modality": "text",
+        "elapsed_ms": 4197.18891699813,
+        "understanding": "gemma",
+        "routing": "not_run",
+        "layer": "extraction"
+      },
+      "mismatches": [
+        "turn 0: local_date expected '2026-11-13', observed None"
+      ]
+    }
+  ]
+}

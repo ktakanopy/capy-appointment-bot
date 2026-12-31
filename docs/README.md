@@ -22,6 +22,7 @@ Start with the [repository README](../README.md) to run the offline booking exam
 | --- | --- |
 | [Scenario evaluation framework](evaluation-framework.md) | Write YAML conversations, run concurrent repetitions, prepare speech, judge replies, and read HTML reports |
 | [JSONL evaluation](evaluation.md) | Isolate extraction and fixed-input routing, or run the compact regression corpus |
+| [Fine-tuning study](fine-tuning.md) | See how Laya was fine-tuned and how Gemma handles voice notes; browse the [results explorer](fine-tuning-explorer/index.html) |
 | [Deployment reference](production.md) | Configure worker roles, register bots, recover work, and interpret local queue benchmarks |
 | [Scale study](system-design-100k.md) | Understand hypothetical workload estimates and measurements needed before claiming capacity |
 | [Portfolio roadmap](ai-engineering-portfolio-roadmap.md) | Find remaining model-quality, dataset, and fine-tuning work |

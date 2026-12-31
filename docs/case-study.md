@@ -72,7 +72,7 @@ All **16 text cases** passed in offline workflow and extraction modes. All **18 
 
 ## Remaining live evidence
 
-A live Telegram text and audio walkthrough is still open. The local model runs above use fixture services. Larger datasets, fine-tuning and held-out quality comparisons are future work. [Evaluation guide](evaluation.md)
+A live Telegram text and audio walkthrough is still open. The local model runs above use fixture services. The [fine-tuning study](fine-tuning.md) later added grouped bilingual datasets, a fine-tuned Laya checkpoint scored on a handwritten held-out set, and a 256-clip Gemma voice-note benchmark. [Evaluation guide](evaluation.md)
 
 ## Historical cutover notes
 

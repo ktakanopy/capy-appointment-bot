@@ -140,9 +140,9 @@ uv run python -m app.evals.runner --dataset evals/data/smoke.jsonl --understandi
 uv run python -m app.evals.runner --dataset evals/data/smoke.jsonl --understanding gemma --routing deterministic
 ```
 
-Use `--gemma-revision` and `--laya-revision` to identify checkpoints. Reports include dataset/asset hashes, predictions, errors, per-stage latency and language/modality summaries. Failed cases cause a nonzero exit. `--layer extraction`, `--layer routing` and `--layer workflow` isolate different questions; fixed-input routing uses each turn's labelled `interpreted_message` and draft context without invoking Gemma.
+Use `--gemma-revision` and `--laya-revision` to identify checkpoints. `--gemma-timeout` raises the Gemma request timeout for an evaluation only, so quality is measured apart from the app's 8 s latency budget; the receipt records it. Reports include dataset/asset hashes, predictions, errors, per-stage latency and language/modality summaries. Failed cases cause a nonzero exit. `--layer extraction`, `--layer routing` and `--layer workflow` isolate different questions; fixed-input routing uses each turn's labelled `interpreted_message` and draft context without invoking Gemma.
 
-The seed corpus has 16 English/Portuguese text task cases and two synthetic speech cases. It checks the evaluation pipeline and common regressions. A larger grouped train/dev/test dataset will support fine-tuning and held-out comparisons.
+The seed corpus has 16 English/Portuguese text task cases and two synthetic speech cases. It checks the evaluation pipeline and common regressions. The [fine-tuning study](docs/fine-tuning.md) adds grouped bilingual train/dev/test routing splits, a fine-tuned Laya checkpoint and a Gemma voice-note benchmark; its [results explorer](docs/fine-tuning-explorer/index.html) shows every test case.
 
 ## Verify
 

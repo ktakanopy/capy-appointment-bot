@@ -117,22 +117,33 @@ def run_scenarios(
     routing="deterministic",
     layer="workflow",
     dataset_dir=Path("evals/data"),
+    gemma_timeout=None,
 ):
     settings = load_settings()
     if scenarios is None:
         scenarios = load_dataset(Path(dataset_dir) / "smoke-text.jsonl")
     return [
-        _evaluate_case(case, settings, understanding, routing, layer, dataset_dir)
+        _evaluate_case(
+            case, settings, understanding, routing, layer, dataset_dir, gemma_timeout
+        )
         for case in scenarios
     ]
 
 
-def _evaluate_case(case, settings, understanding, routing, layer, dataset_dir):
+def _evaluate_case(
+    case, settings, understanding, routing, layer, dataset_dir, gemma_timeout=None
+):
+    # An evaluation-only timeout measures quality without the app's latency budget.
+    gemma_options = {} if gemma_timeout is None else {"timeout_seconds": gemma_timeout}
     interpreter = TimedInterpreter(
-        build_interpreter(understanding, settings.gemma_base_url)
+        GemmaUnderstanding(settings.gemma_base_url, **gemma_options)
+        if understanding == "gemma" and gemma_options
+        else build_interpreter(understanding, settings.gemma_base_url)
     )
     decision = TimedDecision(build_decision(routing, settings.laya_base_url))
-    transcribe = TimedTranscriber(GemmaUnderstanding(settings.gemma_base_url))
+    transcribe = TimedTranscriber(
+        GemmaUnderstanding(settings.gemma_base_url, **gemma_options)
+    )
     workflow = LangGraphWorkflow(
         build_graph(
             interpreter, decision, checkpointer=InMemorySaver(), transcribe=transcribe
@@ -319,6 +330,11 @@ def main(argv=None):
     parser.add_argument("--gemma-revision", default="unspecified")
     parser.add_argument("--laya-revision", default="unspecified")
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--gemma-timeout",
+        type=float,
+        help="Evaluation-only Gemma request timeout in seconds (app default: 8)",
+    )
     args = parser.parse_args(argv)
     try:
         cases = load_dataset(args.dataset)
@@ -328,6 +344,7 @@ def main(argv=None):
             routing=args.routing,
             layer=args.layer,
             dataset_dir=args.dataset.parent,
+            gemma_timeout=args.gemma_timeout,
         )
     except (ValueError, OSError) as error:
         parser.error(f"Dataset validation failed ({type(error).__name__})")
@@ -346,6 +363,7 @@ def main(argv=None):
         "layer": args.layer,
         "gemma_revision": args.gemma_revision,
         "laya_revision": args.laya_revision,
+        "gemma_timeout_seconds": args.gemma_timeout,
         "summary": summarize(results),
         "results": [result.model_dump(mode="json") for result in results],
     }

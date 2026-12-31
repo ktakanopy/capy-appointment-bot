@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1430 2072" width="1430" height="2072" role="img" aria-label="Source reference · Evaluation programs">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1430 2652" width="1430" height="2652" role="img" aria-label="Source reference · Evaluation programs">
   <title>Source reference · Evaluation programs</title>
   <desc>The task runner scores individual capabilities. The scenario CLI reuses the workflow to test full conversations.</desc>
-  <rect x="0" y="0" width="1430" height="2072" rx="0" fill="#f5f8fa" stroke="none" stroke-width="1" />
+  <rect x="0" y="0" width="1430" height="2652" rx="0" fill="#f5f8fa" stroke="none" stroke-width="1" />
   <text x="40" y="56" fill="#172e3b" font-size="35" font-weight="700" font-family="system-ui, -apple-system, sans-serif">Source reference · Evaluation programs</text>
   <text x="42" y="89" fill="#466072" font-size="16" font-weight="400" font-family="system-ui, -apple-system, sans-serif">The task runner scores individual capabilities. The scenario CLI reuses the workflow to test full conversations.</text>
   <g id="evals-scenarios-golden.yaml" data-source="evals/scenarios/golden.yaml">
@@ -85,9 +85,9 @@
       <text x="56" y="562" fill="#172e3b" font-size="18" font-weight="700" font-family="ui-monospace, Menlo, monospace">app/evals/runner.py</text>
     </a>
     <text x="56" y="585" fill="#466072" font-size="15" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Load task cases, evaluate model or workflow layers and summarize outcomes.</text>
-    <a href="../../app/evals/runner.py#L307">
-      <title>main · app/evals/runner.py:307</title>
-      <text x="56" y="610" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">main  /  line 307</text>
+    <a href="../../app/evals/runner.py#L318">
+      <title>main · app/evals/runner.py:318</title>
+      <text x="56" y="610" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">main  /  line 318</text>
     </a>
     <text x="588" y="610" fill="#13677e" font-size="12" font-weight="700" font-family="system-ui, -apple-system, sans-serif">START HERE</text>
     <a href="../../app/evals/runner.py#L113">
@@ -381,5 +381,119 @@
       <text x="741" y="1990" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">File start  /  line 1</text>
     </a>
     <text x="1273" y="1990" fill="#13677e" font-size="12" font-weight="700" font-family="system-ui, -apple-system, sans-serif">START HERE</text>
+  </g>
+  <g id="app-finetune-routing_data.py" data-source="app/finetune/routing_data.py">
+    <rect x="40" y="2043" width="665" height="166" rx="12" fill="#ffffff" stroke="#c8d7df" stroke-width="1" />
+    <a href="../../app/finetune/routing_data.py">
+      <title>app/finetune/routing_data.py</title>
+      <text x="56" y="2070" fill="#172e3b" font-size="18" font-weight="700" font-family="ui-monospace, Menlo, monospace">app/finetune/routing_data.py</text>
+    </a>
+    <text x="56" y="2093" fill="#466072" font-size="15" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Generate the bilingual routing corpus and load the handwritten held-out</text>
+    <text x="56" y="2111" fill="#466072" font-size="15" font-weight="400" font-family="system-ui, -apple-system, sans-serif">test.</text>
+    <a href="../../app/finetune/routing_data.py#L393">
+      <title>generate · app/finetune/routing_data.py:393</title>
+      <text x="56" y="2136" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">generate  /  line 393</text>
+    </a>
+    <text x="588" y="2136" fill="#13677e" font-size="12" font-weight="700" font-family="system-ui, -apple-system, sans-serif">START HERE</text>
+    <a href="../../app/finetune/routing_data.py#L427">
+      <title>load_handwritten · app/finetune/routing_data.py:427</title>
+      <text x="56" y="2156" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">load_handwritten  /  line 427</text>
+    </a>
+    <a href="../../app/finetune/routing_data.py#L370">
+      <title>routing_case · app/finetune/routing_data.py:370</title>
+      <text x="56" y="2176" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">routing_case  /  line 370</text>
+    </a>
+  </g>
+  <g id="app-finetune-laya_study.py" data-source="app/finetune/laya_study.py">
+    <rect x="725" y="2043" width="665" height="206" rx="12" fill="#ffffff" stroke="#c8d7df" stroke-width="1" />
+    <a href="../../app/finetune/laya_study.py">
+      <title>app/finetune/laya_study.py</title>
+      <text x="741" y="2070" fill="#172e3b" font-size="18" font-weight="700" font-family="ui-monospace, Menlo, monospace">app/finetune/laya_study.py</text>
+    </a>
+    <text x="741" y="2093" fill="#466072" font-size="15" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Build Laya training rows from the serving input and score routers through</text>
+    <text x="741" y="2111" fill="#466072" font-size="15" font-weight="400" font-family="system-ui, -apple-system, sans-serif">route().</text>
+    <a href="../../app/finetune/laya_study.py#L65">
+      <title>training_row · app/finetune/laya_study.py:65</title>
+      <text x="741" y="2136" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">training_row  /  line 65</text>
+    </a>
+    <text x="1273" y="2136" fill="#13677e" font-size="12" font-weight="700" font-family="system-ui, -apple-system, sans-serif">START HERE</text>
+    <a href="../../app/finetune/laya_study.py#L86">
+      <title>predict_laya · app/finetune/laya_study.py:86</title>
+      <text x="741" y="2156" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">predict_laya  /  line 86</text>
+    </a>
+    <a href="../../app/finetune/laya_study.py#L133">
+      <title>summarize · app/finetune/laya_study.py:133</title>
+      <text x="741" y="2176" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">summarize  /  line 133</text>
+    </a>
+    <a href="../../app/finetune/laya_study.py#L30">
+      <title>RoutingCase · app/finetune/laya_study.py:30</title>
+      <text x="741" y="2196" fill="#172e3b" font-size="13" font-weight="650" font-family="ui-monospace, Menlo, monospace">RoutingCase</text>
+    </a>
+    <text x="1107" y="2196" fill="#466072" font-size="13" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Carries one labelled routing turn and</text>
+    <text x="1107" y="2211" fill="#466072" font-size="13" font-weight="400" font-family="system-ui, -apple-system, sans-serif">its draft.</text>
+  </g>
+  <g id="app-finetune-audio_corpus.py" data-source="app/finetune/audio_corpus.py">
+    <rect x="40" y="2269" width="665" height="186" rx="12" fill="#ffffff" stroke="#c8d7df" stroke-width="1" />
+    <a href="../../app/finetune/audio_corpus.py">
+      <title>app/finetune/audio_corpus.py</title>
+      <text x="56" y="2296" fill="#172e3b" font-size="18" font-weight="700" font-family="ui-monospace, Menlo, monospace">app/finetune/audio_corpus.py</text>
+    </a>
+    <text x="56" y="2319" fill="#466072" font-size="15" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Synthesize labelled Portuguese and English voice notes with voice, speed and</text>
+    <text x="56" y="2337" fill="#466072" font-size="15" font-weight="400" font-family="system-ui, -apple-system, sans-serif">noise variants.</text>
+    <a href="../../app/finetune/audio_corpus.py#L200">
+      <title>build · app/finetune/audio_corpus.py:200</title>
+      <text x="56" y="2362" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">build  /  line 200</text>
+    </a>
+    <text x="588" y="2362" fill="#13677e" font-size="12" font-weight="700" font-family="system-ui, -apple-system, sans-serif">START HERE</text>
+    <a href="../../app/finetune/audio_corpus.py#L135">
+      <title>synthesize · app/finetune/audio_corpus.py:135</title>
+      <text x="56" y="2382" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">synthesize  /  line 135</text>
+    </a>
+    <a href="../../app/finetune/audio_corpus.py#L154">
+      <title>add_noise · app/finetune/audio_corpus.py:154</title>
+      <text x="56" y="2402" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">add_noise  /  line 154</text>
+    </a>
+    <a href="../../app/finetune/audio_corpus.py#L181">
+      <title>full_labels · app/finetune/audio_corpus.py:181</title>
+      <text x="56" y="2422" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">full_labels  /  line 181</text>
+    </a>
+  </g>
+  <g id="app-finetune-gemma_study.py" data-source="app/finetune/gemma_study.py">
+    <rect x="725" y="2269" width="665" height="148" rx="12" fill="#ffffff" stroke="#c8d7df" stroke-width="1" />
+    <a href="../../app/finetune/gemma_study.py">
+      <title>app/finetune/gemma_study.py</title>
+      <text x="741" y="2296" fill="#172e3b" font-size="18" font-weight="700" font-family="ui-monospace, Menlo, monospace">app/finetune/gemma_study.py</text>
+    </a>
+    <text x="741" y="2319" fill="#466072" font-size="15" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Score Gemma receipts into stated, invented and language-kept facts.</text>
+    <a href="../../app/finetune/gemma_study.py#L38">
+      <title>score_receipt · app/finetune/gemma_study.py:38</title>
+      <text x="741" y="2344" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">score_receipt  /  line 38</text>
+    </a>
+    <text x="1273" y="2344" fill="#13677e" font-size="12" font-weight="700" font-family="system-ui, -apple-system, sans-serif">START HERE</text>
+    <a href="../../app/finetune/gemma_study.py#L75">
+      <title>summarize · app/finetune/gemma_study.py:75</title>
+      <text x="741" y="2364" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">summarize  /  line 75</text>
+    </a>
+    <a href="../../app/finetune/gemma_study.py#L102">
+      <title>per_field · app/finetune/gemma_study.py:102</title>
+      <text x="741" y="2384" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">per_field  /  line 102</text>
+    </a>
+  </g>
+  <g id="app-finetune-explorer.py" data-source="app/finetune/explorer.py">
+    <rect x="40" y="2475" width="665" height="128" rx="12" fill="#ffffff" stroke="#c8d7df" stroke-width="1" />
+    <a href="../../app/finetune/explorer.py">
+      <title>app/finetune/explorer.py</title>
+      <text x="56" y="2502" fill="#172e3b" font-size="18" font-weight="700" font-family="ui-monospace, Menlo, monospace">app/finetune/explorer.py</text>
+    </a>
+    <text x="56" y="2525" fill="#466072" font-size="15" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Embed study results in the static fine-tuning explorer page.</text>
+    <a href="../../app/finetune/explorer.py#L58">
+      <title>build_data · app/finetune/explorer.py:58</title>
+      <text x="56" y="2550" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">build_data  /  line 58</text>
+    </a>
+    <text x="588" y="2550" fill="#13677e" font-size="12" font-weight="700" font-family="system-ui, -apple-system, sans-serif">START HERE</text>
+    <a href="../../app/finetune/explorer.py#L185">
+      <title>render · app/finetune/explorer.py:185</title>
+      <text x="56" y="2570" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">render  /  line 185</text>
+    </a>
   </g>
 </svg>

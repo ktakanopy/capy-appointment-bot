@@ -68,7 +68,7 @@
         ["Interpreter","Protocol for text-to-facts providers.","interpret"],["DeterministicInterpreter","Extracts common scheduling facts without a model.","interpret"]]],
       ["app/llm/schemas.py","Validate the plain-language interpretation and extracted booking facts.",["SchedulingInterpretation"],[
         ["SchedulingInterpretation","Carries message, service, date, time and choice facts."]]],
-      ["app/local_models.py","Serve local Gemma and Laya HTTP endpoints and manage model startup.",["main","create_app"],[
+      ["app/local_models.py","Serve local Gemma and Laya HTTP endpoints and manage model startup.",["main","create_app","routing_inputs"],[
         ["TextTurn","Validates a text interpretation request."],["AudioChunk","Validates an encoded transcription request."],["RoutingTurn","Validates Laya's message and draft request."]]],
       ["app/graph/__init__.py","Defines the conversation graph package.",[""],[]],
       ["app/llm/__init__.py","Defines the understanding adapters package.",[""],[]]
@@ -179,7 +179,13 @@
       ["app/evals/scenarios/render.py","Produce a Markdown reading copy of a scenario dataset.",["render_markdown"],[]],
       ["app/evals/scenarios/report.py","Render a browsable HTML report from recorded attempts.",["render_html"],[]],
       ["app/evals/__init__.py","Defines the evaluation package.",[""],[]],
-      ["app/evals/scenarios/__init__.py","Defines the conversation scenario package.",[""],[]]
+      ["app/evals/scenarios/__init__.py","Defines the conversation scenario package.",[""],[]],
+      ["app/finetune/routing_data.py","Generate the bilingual routing corpus and load the handwritten held-out test.",["generate","load_handwritten","routing_case"],[]],
+      ["app/finetune/laya_study.py","Build Laya training rows from the serving input and score routers through route().",["training_row","predict_laya","summarize"],[
+        ["RoutingCase","Carries one labelled routing turn and its draft."]]],
+      ["app/finetune/audio_corpus.py","Synthesize labelled Portuguese and English voice notes with voice, speed and noise variants.",["build","synthesize","add_noise","full_labels"],[]],
+      ["app/finetune/gemma_study.py","Score Gemma receipts into stated, invented and language-kept facts.",["score_receipt","summarize","per_field"],[]],
+      ["app/finetune/explorer.py","Embed study results in the static fine-tuning explorer page.",["build_data","render"],[]]
     ]
   },
   {

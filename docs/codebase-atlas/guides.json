@@ -51,6 +51,12 @@
     "document": "docs/evaluation-framework.md"
   },
   {
+    "id": "guide-fine-tuning",
+    "title": "Fine-tuning study & results",
+    "navGroup": "Evaluation",
+    "document": "docs/fine-tuning.md"
+  },
+  {
     "id": "guide-verification-rabbitmq",
     "title": "RabbitMQ verification evidence",
     "navGroup": "Evaluation",

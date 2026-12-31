@@ -425,6 +425,35 @@
     ]
   },
   {
+    "id": "fine-tuning",
+    "navGroup": "Evaluation",
+    "navTitle": "Fine-tuning study",
+    "icon": "class",
+    "title": "Fine-tune Laya and measure Gemma on audio",
+    "subtitle": "Generate bilingual routing data, train Laya on the exact serving input, select on dev, then score Gemma on synthetic voice notes.",
+    "columns": 4,
+    "lanes": [
+      {"label": "Build routing data the router actually sees", "nodes": [
+        {"id": "ft-generate", "title": "Generate template families", "ref": "app/finetune/routing_data.py#generate", "tone": "entry", "detail": "Expand paired EN/PT templates over eleven draft states; each group goes to train or dev.", "why": "Splitting by group keeps a paraphrase and its translation out of the split that scores it."},
+        {"id": "ft-handwritten", "title": "Load the handwritten test", "ref": "app/finetune/routing_data.py#load_handwritten", "detail": "Read 140 colloquial turns written separately from the templates.", "why": "A test set the generator never touched is the only honest measure of generalization."},
+        {"id": "ft-row", "title": "Build a training row", "ref": "app/finetune/laya_study.py#training_row", "tone": "data", "detail": "Turn a labelled turn into Laya's state, questions and expected answers.", "why": "Rows carry the expected action and the cancellation cross-check answer."},
+        {"id": "ft-inputs", "title": "Shape the serving input", "ref": "app/local_models.py#routing_inputs", "detail": "Reduce the draft to Laya's context and remove BOOK when no time is offered.", "why": "Training and serving share this function, so the model is trained on byte-identical inputs."}
+      ]},
+      {"label": "Train, select on dev and score through route()", "nodes": [
+        {"id": "ft-explorer", "title": "Explore results", "ref": "app/finetune/explorer.py#build_data", "tone": "success", "detail": "Embed metrics, every test case and the audio grid in a static explorer page.", "why": "Reviewers can open any turn and see the draft, options and each router's confidence."},
+        {"id": "ft-summary", "title": "Summarize decisions", "ref": "app/finetune/laya_study.py#summarize", "tone": "data", "detail": "Report accuracy, macro F1, ECE and accepted-but-wrong turns at 0.55.", "why": "Accepted-but-wrong turns are the ones the graph would actually execute incorrectly."},
+        {"id": "ft-predict", "title": "Predict through route()", "ref": "app/finetune/laya_study.py#predict_laya", "detail": "Score base, calibrated and tuned checkpoints with the production router.", "why": "Measured confidences include the CANCEL cap applied in serving."},
+        {"id": "ft-route", "title": "Serve the routing decision", "ref": "app/local_models.py#route", "detail": "Ask Laya for the next action; cap CANCEL with the cross-check question.", "why": "The same code path runs in the notebook and behind POST /decide."}
+      ]},
+      {"label": "Measure Gemma on Portuguese and English voice notes", "nodes": [
+        {"id": "ft-audio", "title": "Synthesize voice notes", "ref": "app/finetune/audio_corpus.py#build", "tone": "entry", "detail": "Render macOS voices with speed and noise variants, labelled on all five facts.", "why": "Labelling unsaid facts as null exposes facts Gemma copies from the context."},
+        {"id": "ft-runner", "title": "Run extraction", "ref": "app/evals/runner.py#_evaluate_case", "detail": "Transcribe each clip with Gemma, interpret it and record word errors and timings.", "why": "Audio and the same sentences as text run through one runner, so the speech loss is measurable."},
+        {"id": "ft-score", "title": "Score facts and language", "ref": "app/finetune/gemma_study.py#score_receipt", "tone": "data", "detail": "Split stated facts extracted correctly from invented facts; check the language.", "why": "A single field-accuracy number hides whether Gemma misses facts or invents them."}
+      ]}
+    ],
+    "edges": [["ft-generate", "ft-row"], ["ft-handwritten", "ft-row"], ["ft-row", "ft-inputs"], ["ft-inputs", "ft-route"], ["ft-route", "ft-predict"], ["ft-predict", "ft-summary"], ["ft-summary", "ft-explorer"], ["ft-audio", "ft-runner"], ["ft-runner", "ft-score"], ["ft-score", "ft-explorer"]]
+  },
+  {
     "id": "tests",
     "navGroup": "Evaluation",
     "navTitle": "Test suites",

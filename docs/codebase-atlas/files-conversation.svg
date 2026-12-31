@@ -1,8 +1,8 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1430 2524" width="1430" height="2524" role="img" aria-label="Source reference · Conversation, models and state">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1430 2544" width="1430" height="2544" role="img" aria-label="Source reference · Conversation, models and state">
   <title>Source reference · Conversation, models and state</title>
   <desc>Start with runtime wiring, the workflow facade and graph steps. Provider adapters are called by the graph.</desc>
-  <rect x="0" y="0" width="1430" height="2524" rx="0" fill="#f5f8fa" stroke="none" stroke-width="1" />
+  <rect x="0" y="0" width="1430" height="2544" rx="0" fill="#f5f8fa" stroke="none" stroke-width="1" />
   <text x="40" y="56" fill="#172e3b" font-size="35" font-weight="700" font-family="system-ui, -apple-system, sans-serif">Source reference · Conversation, models and state</text>
   <text x="42" y="89" fill="#466072" font-size="16" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Start with runtime wiring, the workflow facade and graph steps. Provider adapters are called by the graph.</text>
   <g id="app-runtime.py" data-source="app/runtime.py">
@@ -410,39 +410,43 @@
     <text x="1107" y="1983" fill="#466072" font-size="13" font-weight="400" font-family="system-ui, -apple-system, sans-serif">and choice facts.</text>
   </g>
   <g id="app-local_models.py" data-source="app/local_models.py">
-    <rect x="40" y="2099" width="665" height="248" rx="12" fill="#ffffff" stroke="#c8d7df" stroke-width="1" />
+    <rect x="40" y="2099" width="665" height="268" rx="12" fill="#ffffff" stroke="#c8d7df" stroke-width="1" />
     <a href="../../app/local_models.py">
       <title>app/local_models.py</title>
       <text x="56" y="2126" fill="#172e3b" font-size="18" font-weight="700" font-family="ui-monospace, Menlo, monospace">app/local_models.py</text>
     </a>
     <text x="56" y="2149" fill="#466072" font-size="15" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Serve local Gemma and Laya HTTP endpoints and manage model startup.</text>
-    <a href="../../app/local_models.py#L247">
-      <title>main · app/local_models.py:247</title>
-      <text x="56" y="2174" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">main  /  line 247</text>
+    <a href="../../app/local_models.py#L251">
+      <title>main · app/local_models.py:251</title>
+      <text x="56" y="2174" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">main  /  line 251</text>
     </a>
     <text x="588" y="2174" fill="#13677e" font-size="12" font-weight="700" font-family="system-ui, -apple-system, sans-serif">START HERE</text>
-    <a href="../../app/local_models.py#L148">
-      <title>create_app · app/local_models.py:148</title>
-      <text x="56" y="2194" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">create_app  /  line 148</text>
+    <a href="../../app/local_models.py#L152">
+      <title>create_app · app/local_models.py:152</title>
+      <text x="56" y="2194" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">create_app  /  line 152</text>
+    </a>
+    <a href="../../app/local_models.py#L109">
+      <title>routing_inputs · app/local_models.py:109</title>
+      <text x="56" y="2214" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">routing_inputs  /  line 109</text>
     </a>
     <a href="../../app/local_models.py#L75">
       <title>TextTurn · app/local_models.py:75</title>
-      <text x="56" y="2214" fill="#172e3b" font-size="13" font-weight="650" font-family="ui-monospace, Menlo, monospace">TextTurn</text>
+      <text x="56" y="2234" fill="#172e3b" font-size="13" font-weight="650" font-family="ui-monospace, Menlo, monospace">TextTurn</text>
     </a>
-    <text x="422" y="2214" fill="#466072" font-size="13" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Validates a text interpretation</text>
-    <text x="422" y="2229" fill="#466072" font-size="13" font-weight="400" font-family="system-ui, -apple-system, sans-serif">request.</text>
+    <text x="422" y="2234" fill="#466072" font-size="13" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Validates a text interpretation</text>
+    <text x="422" y="2249" fill="#466072" font-size="13" font-weight="400" font-family="system-ui, -apple-system, sans-serif">request.</text>
     <a href="../../app/local_models.py#L82">
       <title>AudioChunk · app/local_models.py:82</title>
-      <text x="56" y="2254" fill="#172e3b" font-size="13" font-weight="650" font-family="ui-monospace, Menlo, monospace">AudioChunk</text>
+      <text x="56" y="2274" fill="#172e3b" font-size="13" font-weight="650" font-family="ui-monospace, Menlo, monospace">AudioChunk</text>
     </a>
-    <text x="422" y="2254" fill="#466072" font-size="13" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Validates an encoded transcription</text>
-    <text x="422" y="2269" fill="#466072" font-size="13" font-weight="400" font-family="system-ui, -apple-system, sans-serif">request.</text>
+    <text x="422" y="2274" fill="#466072" font-size="13" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Validates an encoded transcription</text>
+    <text x="422" y="2289" fill="#466072" font-size="13" font-weight="400" font-family="system-ui, -apple-system, sans-serif">request.</text>
     <a href="../../app/local_models.py#L89">
       <title>RoutingTurn · app/local_models.py:89</title>
-      <text x="56" y="2294" fill="#172e3b" font-size="13" font-weight="650" font-family="ui-monospace, Menlo, monospace">RoutingTurn</text>
+      <text x="56" y="2314" fill="#172e3b" font-size="13" font-weight="650" font-family="ui-monospace, Menlo, monospace">RoutingTurn</text>
     </a>
-    <text x="422" y="2294" fill="#466072" font-size="13" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Validates Laya's message and draft</text>
-    <text x="422" y="2309" fill="#466072" font-size="13" font-weight="400" font-family="system-ui, -apple-system, sans-serif">request.</text>
+    <text x="422" y="2314" fill="#466072" font-size="13" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Validates Laya's message and draft</text>
+    <text x="422" y="2329" fill="#466072" font-size="13" font-weight="400" font-family="system-ui, -apple-system, sans-serif">request.</text>
   </g>
   <g id="app-graph-__init__.py" data-source="app/graph/__init__.py">
     <rect x="725" y="2099" width="665" height="108" rx="12" fill="#ffffff" stroke="#c8d7df" stroke-width="1" />
@@ -458,16 +462,16 @@
     <text x="1273" y="2174" fill="#13677e" font-size="12" font-weight="700" font-family="system-ui, -apple-system, sans-serif">START HERE</text>
   </g>
   <g id="app-llm-__init__.py" data-source="app/llm/__init__.py">
-    <rect x="40" y="2367" width="665" height="108" rx="12" fill="#ffffff" stroke="#c8d7df" stroke-width="1" />
+    <rect x="40" y="2387" width="665" height="108" rx="12" fill="#ffffff" stroke="#c8d7df" stroke-width="1" />
     <a href="../../app/llm/__init__.py">
       <title>app/llm/__init__.py</title>
-      <text x="56" y="2394" fill="#172e3b" font-size="18" font-weight="700" font-family="ui-monospace, Menlo, monospace">app/llm/__init__.py</text>
+      <text x="56" y="2414" fill="#172e3b" font-size="18" font-weight="700" font-family="ui-monospace, Menlo, monospace">app/llm/__init__.py</text>
     </a>
-    <text x="56" y="2417" fill="#466072" font-size="15" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Defines the understanding adapters package.</text>
+    <text x="56" y="2437" fill="#466072" font-size="15" font-weight="400" font-family="system-ui, -apple-system, sans-serif">Defines the understanding adapters package.</text>
     <a href="../../app/llm/__init__.py">
       <title>app/llm/__init__.py</title>
-      <text x="56" y="2442" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">File start  /  line 1</text>
+      <text x="56" y="2462" fill="#13677e" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, monospace">File start  /  line 1</text>
     </a>
-    <text x="588" y="2442" fill="#13677e" font-size="12" font-weight="700" font-family="system-ui, -apple-system, sans-serif">START HERE</text>
+    <text x="588" y="2462" fill="#13677e" font-size="12" font-weight="700" font-family="system-ui, -apple-system, sans-serif">START HERE</text>
   </g>
 </svg>

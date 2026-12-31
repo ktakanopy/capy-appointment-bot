@@ -25,3 +25,8 @@ Thumbs.db
 *.sqlite-shm
 *.sqlite-wal
 /docs/sdd/plan-*.md
+
+# Synthetic TTS clips for the fine-tuning study (regenerate with python -m app.finetune.audio_corpus)
+evals/data/audio-study/
+# Real voice notes recorded for the study stay local
+evals/data/audio-real/

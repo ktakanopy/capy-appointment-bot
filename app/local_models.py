@@ -106,10 +106,10 @@ def decode_audio(encoded: str) -> bytes:
     return audio
 
 
-def route(laya, turn: RoutingTurn) -> DecisionOutput:
-    draft = turn.context
+def routing_inputs(message: str, draft: WorkflowDraft) -> tuple[dict, dict]:
+    """Build the exact Laya state and questions used for serving and fine-tuning."""
     state = {
-        "message": turn.message,
+        "message": message,
         "context": {
             "operation": draft.operation,
             "missing": draft.missing,
@@ -124,17 +124,21 @@ def route(laya, turn: RoutingTurn) -> DecisionOutput:
     criteria = ACTION_CRITERIA.copy()
     if not (draft.offered_slot_ids or draft.pending_slot_id):
         criteria.pop("BOOK")
-    answers = laya.predict(
-        state,
-        {
-            "next_action": {
-                "type": "choice",
-                "instructions": "Which scheduling action fits the latest request and the current booking draft?",
-                "criteria": criteria,
-            },
-            "explicit_cancellation": CANCEL_QUESTION,
+    questions = {
+        "next_action": {
+            "type": "choice",
+            "instructions": "Which scheduling action fits the latest request and the current booking draft?",
+            "criteria": criteria,
         },
-    )["answers"]
+        "explicit_cancellation": CANCEL_QUESTION,
+    }
+    return state, questions
+
+
+def route(laya, turn: RoutingTurn) -> DecisionOutput:
+    state, questions = routing_inputs(turn.message, turn.context)
+    criteria = questions["next_action"]["criteria"]
+    answers = laya.predict(state, questions)["answers"]
     choice = answers["next_action"]
     action = choice["choice"]
     if action not in criteria:
@@ -254,6 +258,11 @@ def main() -> None:
     parser.add_argument(
         "--laya-model", type=Path, help="Override the local Laya MLX directory"
     )
+    parser.add_argument(
+        "--laya-calibration",
+        type=Path,
+        help="Temperature calibration JSON written by laya_mlx save_calibration",
+    )
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8081)
     args = parser.parse_args()
@@ -267,6 +276,9 @@ def main() -> None:
 
     gemma_path = (args.gemma_model or directory / "litert-gemma" / GEMMA_FILE).expanduser()
     laya_path = (args.laya_model or directory / "mlx-laya").expanduser()
+    calibration = args.laya_calibration.expanduser() if args.laya_calibration else None
+    if calibration and not calibration.is_file():
+        parser.error("The Laya calibration file is missing.")
     if not gemma_path.is_file() or not (laya_path / "model.safetensors").is_file():
         parser.error(
             "Model files are missing. Run the download command first or supply local paths."
@@ -278,7 +290,10 @@ def main() -> None:
 
     directory.mkdir(parents=True, exist_ok=True)
     litert_lm.set_min_log_severity(litert_lm.LogSeverity.FATAL)
-    laya = laya_mlx.load(str(laya_path.resolve()))
+    laya = laya_mlx.load(
+        str(laya_path.resolve()),
+        calibration=str(calibration.resolve()) if calibration else None,
+    )
     with litert_lm.Engine(
         str(gemma_path.resolve()),
         backend=litert_lm.Backend.GPU(),
